@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Novo Chamado - CHAMA SESI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="header">
+
+        <div class="logo">
+            SESI
+        </div>
+
+        <nav class="nav">
+
+            <a href="/inicio">⌂ Início</a>
+            <a href="/meus-chamados">Meus Chamados</a>
+            
+            {% if session.get("usuario_cargo") not in ["Técnico", "Tecnico", "Funcionário", "Funcionario"] %}
+            <a href="/criar-chamado">Novo Chamado</a>
+            {% endif %}
+
+            {% if cargo in ["Técnico", "Tecnico", "Funcionário", "Funcionario", "Admin", "Administrador"] %}
+            <a href="/chamados">Chamados da Escola</a>
+            {% endif %}
+
+            {% if cargo in ["Admin", "Administrador"] %}
+            <a href="/usuarios">Usuários</a>
+            {% endif %}
+
+        </nav>
+
+        <div class="user-area">
+
+            <div class="user-icon">
+                {{ session["usuario_nome"][0:2] | upper }}
+            </div>
+
+            <div class="user-info">
+
+                <strong>{{ session["usuario_nome"] }}</strong>
+
+                <span>{{ session["usuario_cargo"] }}</span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTEÚDO -->
+
+    <main class="container">
+
+        <div class="page-title">
+
+            <h1>Novo Chamado</h1>
+
+            <p>
+                Informe os detalhes do problema para que possamos ajudar.
+            </p>
+
+        </div>
+
+
+        <!-- FORMULÁRIO -->
+
+        <div class="content-box">
+
+            <div class="content-header">
+
+                <h2>Informações do chamado</h2>
+
+            </div>
+
+
+            <form method="POST" action="/criar-chamado" enctype="multipart/form-data">
+
+                <!-- TÍTULO -->
+
+                <div class="form-group">
+
+                    <label for="titulo">
+                        Título do chamado
+                    </label>
+
+                    <input type="text" id="titulo" name="titulo" class="form-control"
+                        placeholder="Ex: Computador da sala não liga" required>
+
+                    <small>
+                        Resuma o problema em poucas palavras.
+                    </small>
+
+                </div>
+
+
+                <!-- CATEGORIA -->
+
+                <div class="form-group">
+
+                    <label for="categoria_id">
+                        Categoria
+                    </label>
+
+                    <select id="categoria_id" name="categoria_id" class="form-control" required>
+
+                        <option value="">
+                            Selecione uma categoria
+                        </option>
+
+                        {% for categoria in categorias %}
+
+                        <option value="{{ categoria['id'] }}">
+                            {{ categoria['nome'] }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- LOCAL -->
+
+                <div class="form-group">
+
+                    <label for="local">
+                        Local do problema
+                    </label>
+
+                    <input type="text" id="local" name="local" class="form-control"
+                        placeholder="Ex: Sala 204, laboratório de informática..." required>
+
+                </div>
+
+
+                <!-- PRIORIDADE -->
+
+                <div class="form-group">
+
+                    <label for="prioridade">
+                        Prioridade
+                    </label>
+
+                    <select id="prioridade" name="prioridade" class="form-control" required>
+
+                        <option value="">
+                            Selecione a prioridade
+                        </option>
+
+                        <option value="Baixa">Baixa</option>
+                        <option value="Normal">Normal</option>
+                        <option value="Alta">Alta</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DESCRIÇÃO -->
+
+                <div class="form-group">
+
+                    <label for="descricao">
+                        Descrição do problema
+                    </label>
+
+                    <textarea id="descricao" name="descricao" class="form-control" rows="6"
+                        placeholder="Explique o que aconteceu e, se possível, informe quando o problema começou..."
+                        required></textarea>
+
+                </div>
+
+
+                <!-- ANEXO DE IMAGEM -->
+
+                <div class="form-group">
+
+                    <label for="anexo">
+                        Anexar imagem (opcional)
+                    </label>
+
+                    <input type="file" id="anexo" name="anexo" class="form-control"
+                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+                    <small>
+                        Envie uma foto para ajudar a identificar o problema.
+                        Formatos aceitos: JPG, JPEG, PNG e WEBP.
+                    </small>
+
+                </div>
+
+
+                <!-- BOTÕES -->
+
+                <div style="
+                    display: flex;
+                    gap: 10px;
+                    margin-top: 25px;
+                ">
+
+                    <a href="/meus-chamados" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Abrir Chamado
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

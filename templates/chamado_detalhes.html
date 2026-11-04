@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalhes do Chamado - CHAMA SESI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <div class="logo">
+            CHAMA SESI
+        </div>
+
+        <nav class="nav">
+
+            <a href="/inicio">⌂ Início</a>
+            <a href="/meus-chamados">Meus Chamados</a>
+            <a href="/criar-chamado">Novo Chamado</a>
+
+            {% if cargo in ["Técnico", "Tecnico", "Funcionário", "Funcionario", "Admin", "Administrador"] %}
+            <a href="/chamados">Chamados da Escola</a>
+            {% endif %}
+
+            {% if cargo in ["Admin", "Administrador"] %}
+            <a href="/usuarios">Usuários</a>
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+
+    <main class="container">
+
+        <div class="page-header">
+
+            <div>
+                <h1>Detalhes do Chamado</h1>
+                <p>Chamado #{{ chamado["id"] }}</p>
+            </div>
+
+        </div>
+
+
+        <div class="content-box">
+
+            <!-- CABEÇALHO DO CHAMADO -->
+
+            <div class="chamado-header">
+
+                <div>
+
+                    <span class="status-badge">
+                        {{ chamado["status"] }}
+                    </span>
+
+                    <h2>{{ chamado["titulo"] }}</h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMAÇÕES -->
+
+            <div class="chamado-info-grid">
+
+                <div class="info-item">
+                    <strong>Categoria</strong>
+                    <span>{{ chamado["categoria"] }}</span>
+                </div>
+
+                <div class="info-item">
+                    <strong>Solicitante</strong>
+                    <span>{{ chamado["solicitante"] }}</span>
+                </div>
+
+                <div class="info-item">
+                    <strong>Prioridade</strong>
+                    <span>{{ chamado["prioridade"] }}</span>
+                </div>
+
+                <div class="info-item">
+                    <strong>Data de abertura</strong>
+                    <span>{{ chamado["data_abertura"] }}</span>
+                </div>
+
+                <div class="info-item">
+
+                    <strong>Técnico responsável</strong>
+
+                    <span>
+                        {% if chamado["tecnico"] %}
+                        {{ chamado["tecnico"] }}
+                        {% else %}
+                        Não atribuído
+                        {% endif %}
+                    </span>
+
+                </div>
+
+                <div class="info-item">
+                    <strong>Última atualização</strong>
+                    <span>{{ chamado["data_atualizacao"] }}</span>
+                </div>
+
+            </div>
+
+
+            <!-- LOCAL E DESCRIÇÃO -->
+
+            <div class="description-section">
+
+                <h3>Descrição do problema</h3>
+
+                {% set partes = chamado["descricao"].split("\n\n", 1) %}
+
+                {% if partes|length > 1 %}
+
+                <p>
+                    <strong>Local:</strong>
+                    {{ partes[0].replace("Local: ", "") }}
+                </p>
+
+                <p>{{ partes[1] }}</p>
+
+                {% else %}
+
+                <p>{{ chamado["descricao"] }}</p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- IMAGENS ANEXADAS -->
+
+            <div class="description-section">
+
+                <h3>Imagens anexadas</h3>
+
+                {% if anexos %}
+
+                <div class="anexos-grid">
+
+                    {% for anexo in anexos %}
+
+                    <div class="anexo-item">
+
+                        <a href="{{ url_for('arquivo_anexo', nome_arquivo=anexo['nome_arquivo']) }}" target="_blank">
+
+                            <img src="{{ url_for('arquivo_anexo', nome_arquivo=anexo['nome_arquivo']) }}"
+                                alt="Imagem anexada ao chamado" class="anexo-imagem">
+
+                        </a>
+
+                        <small>
+                            {{ anexo["nome_arquivo"] }}
+                        </small>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                {% else %}
+
+                <p>
+                    Nenhuma imagem foi anexada a este chamado.
+                </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ÁREA DO FUNCIONÁRIO -->
+
+            {% if eh_funcionario %}
+
+            <div class="employee-area">
+
+                <h3>Gerenciamento do chamado</h3>
+
+                <p>
+                    Como funcionário, você poderá assumir e atender este chamado.
+                </p>
+
+                <div class="action-buttons">
+
+                    <form method="POST" action="/assumir-chamado">
+
+                        <input type="hidden" name="chamado_id" value="{{ chamado['id'] }}">
+
+                        <button type="submit" class="btn-primary">
+                            Assumir chamado
+                        </button>
+
+                    </form>
+
+
+                    <form method="POST" action="/alterar-status">
+
+                        <input type="hidden" name="chamado_id" value="{{ chamado['id'] }}">
+
+                        <select name="status_id" required>
+
+                            <option value="">
+                                Selecionar status
+                            </option>
+
+                            {% for status in status_chamados %}
+
+                            <option value="{{ status['id'] }}" {% if status['nome']==chamado['status'] %}selected{%
+                                endif %}>
+                                {{ status['nome'] }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <button type="submit" class="btn-secondary">
+                            Alterar status
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- ATENDIMENTO -->
+
+            {% if eh_funcionario %}
+
+            <div class="employee-area">
+
+                <h3>Registrar atendimento</h3>
+
+                <p>
+                    Registre uma observação sobre o atendimento realizado neste chamado.
+                </p>
+
+                <form method="POST" action="/registrar-atendimento">
+
+                    <input type="hidden" name="chamado_id" value="{{ chamado['id'] }}">
+
+                    <textarea name="observacao" class="form-control" rows="5"
+                        placeholder="Digite aqui a observação do atendimento..." required></textarea>
+
+                    <br>
+
+                    <button type="submit" class="btn-primary">
+                        Registrar atendimento
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- HISTÓRICO -->
+
+            <div class="history-section">
+
+                <h3>Histórico</h3>
+
+                <div class="history-item">
+
+                    <div class="history-dot"></div>
+
+                    <div>
+
+                        <strong>Chamado aberto</strong>
+
+                        <p>{{ chamado["data_abertura"] }}</p>
+
+                    </div>
+
+                </div>
+
+
+                {% if chamado["tecnico"] %}
+
+                <div class="history-item">
+
+                    <div class="history-dot"></div>
+
+                    <div>
+
+                        <strong>Chamado atribuído ao técnico</strong>
+
+                        <p>{{ chamado["tecnico"] }}</p>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+                {% for atendimento in atendimentos %}
+
+                <div class="history-item">
+
+                    <div class="history-dot"></div>
+
+                    <div>
+
+                        <strong>
+                            Atendimento registrado por {{ atendimento["usuario"] }}
+                        </strong>
+
+                        <p>{{ atendimento["data_atendimento"] }}</p>
+
+                        <p>{{ atendimento["observacao"] }}</p>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

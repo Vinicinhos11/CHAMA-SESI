@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Usuários - CHAMA SESI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+
+        <div class="logo">
+            SESI
+        </div>
+
+
+        <nav class="nav">
+
+            <a href="/inicio">⌂ Início</a>
+
+            <a href="/meus-chamados">Meus Chamados</a>
+
+            <a href="/criar-chamado">Novo Chamado</a>
+
+            {% if cargo in ["Técnico", "Tecnico", "Funcionário", "Funcionario", "Admin", "Administrador"] %}
+
+            <a href="/chamados">Chamados da Escola</a>
+
+            {% endif %}
+
+            {% if cargo in ["Admin", "Administrador"] %}
+
+            <a href="/usuarios">Usuários</a>
+
+            {% endif %}
+
+        </nav>
+
+
+        <div class="user-area">
+
+            <div class="user-icon">
+                JS
+            </div>
+
+            <div class="user-info">
+                <strong>João Silva</strong>
+                <span>Administrador</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTEÚDO -->
+    <main class="container">
+
+        <div class="page-title">
+
+            <h1>
+                Usuários
+            </h1>
+
+            <p>
+                Visualize e gerencie os usuários cadastrados no sistema.
+            </p>
+
+        </div>
+
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="content-box">
+
+            <div class="content-header">
+
+                <h2>
+                    Usuários cadastrados
+                </h2>
+
+                <a href="/cadastro" class="btn btn-primary">
+                    + Novo Usuário
+                </a>
+
+            </div>
+
+
+            <!-- BUSCA -->
+            <div class="search-area">
+
+                <input type="text" class="form-control" placeholder="Pesquisar usuário...">
+
+                <select class="form-control">
+
+                    <option value="">
+                        Todos os tipos
+                    </option>
+
+                    <option value="aluno">
+                        Aluno
+                    </option>
+
+                    <option value="funcionario">
+                        Funcionário
+                    </option>
+
+                    <option value="administrador">
+                        Administrador
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- TABELA -->
+            <div style="overflow-x: auto;">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Nome
+                            </th>
+
+                            <th>
+                                Setor
+                            </th>
+
+                            <th>
+                                E-mail
+                            </th>
+
+                            <th>
+                                Tipo
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Ação
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% if usuarios %}
+
+                        {% for usuario in usuarios %}
+
+                        <tr>
+
+                            <td>
+                                {{ "%03d"|format(usuario["id"]) }}
+                            </td>
+
+                            <td>
+                                {{ usuario["nome"] }}
+                            </td>
+
+                            <td>
+                                {{ usuario["setor"] or "Não informado" }}
+                            </td>
+
+                            <td>
+                                {{ usuario["email"] }}
+                            </td>
+
+                            <td>
+                                {{ usuario["cargo"] }}
+                            </td>
+
+                            <td>
+
+                                {% if usuario["ativo"] == 1 %}
+
+                                <span class="status resolvido">
+                                    Ativo
+                                </span>
+
+                                {% else %}
+
+                                <span class="status cancelado">
+                                    Inativo
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a href="#" class="btn btn-secondary">
+                                    Ver
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="7" style="text-align: center;">
+                                Nenhum usuário cadastrado.
+                            </td>
+
+                        </tr>
+
+                        {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
+</body>
+
+</html>

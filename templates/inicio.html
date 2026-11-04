@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Início - CHAMA SESI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="header">
+
+        <div class="logo">
+            SESI
+        </div>
+
+
+
+        <nav class="nav">
+
+            <a href="/inicio" class="active">⌂ Início</a>
+
+            <a href="/meus-chamados">Meus Chamados</a>
+
+            {% if not eh_tecnico or eh_admin %}
+            <a href="/criar-chamado">Novo Chamado</a>
+            {% endif %}
+
+            {% if eh_tecnico %}
+            <a href="/chamados">Chamados da Escola</a>
+            {% endif %}
+
+            {% if eh_admin %}
+            <a href="/usuarios">Usuários</a>
+            {% endif %}
+
+        </nav>
+
+
+
+        <div class="user-area">
+
+            <div class="user-icon">
+                {{ nome[:2].upper() }}
+            </div>
+
+            <div class="user-info">
+                <strong>{{ nome }}</strong>
+                <span>{{ cargo }}</span>
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- CONTEÚDO -->
+
+    <main class="container">
+
+        <div class="page-title">
+
+            <h1>Olá, {{ nome }}!</h1>
+
+            <p>
+                Veja abaixo o resumo dos chamados:
+            </p>
+
+        </div>
+
+        <!-- INDICADORES -->
+
+        <section class="cards">
+
+            <div class="card">
+
+                <div class="card-header">
+                    <div class="card-icon blue">✓</div>
+                    <h3>Meus Chamados</h3>
+                </div>
+
+                <div class="number">
+                    {{ meus_chamados }}
+                </div>
+
+                <div class="description">
+                    Total registrados por você
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-header">
+                    <div class="card-icon green">✓</div>
+                    <h3>Chamados da Escola</h3>
+                </div>
+
+                <div class="number">
+                    {{ total_escola }}
+                </div>
+
+                <div class="description">
+                    Total registrado no sistema
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-header">
+                    <div class="card-icon red">!</div>
+                    <h3>Em Aberto</h3>
+                </div>
+
+                <div class="number">
+                    {{ em_aberto }}
+                </div>
+
+                <div class="description">
+                    Aguardando atendimento
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-header">
+                    <div class="card-icon gray">✓</div>
+                    <h3>Resolvidos</h3>
+                </div>
+
+                <div class="number">
+                    {{ resolvidos }}
+                </div>
+
+                <div class="description">
+                    Chamados finalizados
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- GRÁFICO -->
+
+        <section class="content-box">
+
+            <div class="content-header">
+
+                <div>
+                    <h2>Chamados por status</h2>
+
+                    <p>
+                        Visualização geral dos chamados da escola.
+                    </p>
+                </div>
+
+            </div>
+
+            <div style="max-width: 700px; margin: 20px auto;">
+
+                <canvas id="graficoChamados" data-labels='{{ dados_status | map(attribute="status") | list | tojson }}'
+                    data-valores='{{ dados_status | map(attribute="total") | list | tojson }}'>
+                </canvas>
+
+            </div>
+
+        </section>
+
+        <!-- CHAMADOS RECENTES -->
+
+        <section class="content-box">
+
+            <div class="content-header">
+
+                <div>
+
+                    <h2>Chamados recentes</h2>
+
+                    <p>
+                        Os últimos chamados registrados na escola.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Nº</th>
+                            <th>Assunto</th>
+                            <th>Categoria</th>
+                            <th>Status</th>
+                            <th>Data</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for chamado in chamados_recentes %}
+
+                        <tr>
+
+                            <td>#{{ "%04d"|format(chamado["id"]) }}</td>
+
+                            <td>{{ chamado["titulo"] }}</td>
+
+                            <td>{{ chamado["categoria"] }}</td>
+
+                            <td>{{ chamado["status"] }}</td>
+
+                            <td>{{ chamado["data_abertura"] }}</td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5">
+                                Nenhum chamado registrado ainda.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- GRÁFICO DINÂMICO -->
+
+    <script>
+
+        const grafico = document.getElementById("graficoChamados");
+
+        const labels = JSON.parse(grafico.dataset.labels);
+
+        const valores = JSON.parse(grafico.dataset.valores);
+
+        const contexto = grafico.getContext("2d");
+
+        new Chart(contexto, {
+
+            type: "bar",
+
+            data: {
+
+                labels: labels,
+
+                datasets: [{
+
+                    label: "Quantidade de chamados",
+
+                    data: valores,
+
+                    backgroundColor: [
+                        "#e74c3c",
+                        "#3498db",
+                        "#2ecc71",
+                        "#95a5a6"
+                    ],
+
+                    borderRadius: 6
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

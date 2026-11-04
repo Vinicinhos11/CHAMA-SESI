@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    ```
+    <title>Login - CHAMA SESI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    ```
+
+</head>
+
+<body>
+
+    ```
+    <main class="login-page">
+
+        <div class="login-box">
+
+            <!-- LADO VERMELHO -->
+            <section class="login-brand">
+
+                <div class="logo-large">
+                    SESI
+                </div>
+
+                <h2>
+                    Seu chamado,
+                    <br>
+                    mais rápido e simples!
+                </h2>
+
+                <p>
+                    Abra chamados e acompanhe
+                    <br>
+                    suas solicitações de forma fácil.
+                </p>
+
+            </section>
+
+
+            <!-- FORMULÁRIO -->
+            <section class="login-form">
+
+                <h1>
+                    Acesse sua conta
+                </h1>
+
+                <p>
+                    Entre com seu e-mail e senha para continuar.
+                </p>
+
+
+                <!-- FORMULÁRIO CONECTADO AO FLASK -->
+                <form method="POST" action="/login">
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            E-mail
+                        </label>
+
+                        <input type="email" id="email" name="email" class="form-control" placeholder="Digite seu e-mail"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="senha">
+                            Senha
+                        </label>
+
+                        <input type="password" id="senha" name="senha" class="form-control"
+                            placeholder="Digite sua senha" required>
+
+                    </div>
+
+
+                    <button type="submit" class="btn btn-primary">
+                        Entrar
+                    </button>
+
+                </form>
+
+
+                <!-- MENSAGEM DE ERRO -->
+                {% if erro %}
+
+                <p style="
+                color: #ed1c24;
+                text-align: center;
+                margin-top: 15px;
+                font-size: 12px;
+            ">
+                    {{ erro }}
+                </p>
+
+                {% endif %}
+
+
+                <div style="text-align: center; margin-top: 18px;">
+
+                    <a href="#" style="
+                    color: #1473d4;
+                    font-size: 11px;
+                ">
+                        Esqueceu sua senha?
+                    </a>
+
+                </div>
+
+
+                <div style="text-align: center; margin-top: 25px;">
+
+                    <span style="
+                    color: #78909f;
+                    font-size: 11px;
+                ">
+                        Ainda não possui uma conta?
+                    </span>
+
+                    <br>
+
+                    <a href="/cadastro" style="
+                    color: #ed1c24;
+                    font-size: 11px;
+                    font-weight: bold;
+                ">
+                        Criar conta
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    ```
+
+</body>
+
+</html>

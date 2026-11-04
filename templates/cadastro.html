@@ -1,0 +1,128 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro - CHAMA SESI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <div class="login-box">
+
+            <!-- LADO VERMELHO -->
+            <section class="login-brand">
+
+                <div class="logo-large">
+                    SESI
+                </div>
+
+                <h2>
+                    Faça seu cadastro
+                </h2>
+
+                <p>
+                    Crie sua conta para abrir e
+                    <br>
+                    acompanhar seus chamados.
+                </p>
+
+            </section>
+
+
+            <!-- FORMULÁRIO -->
+            <section class="login-form">
+
+                <h1>
+                    Criar conta
+                </h1>
+
+                <p>
+                    Preencha os dados abaixo para se cadastrar.
+                </p>
+
+
+                <form method="POST" action="/cadastro">
+
+                    <div class="form-group">
+
+                        <label for="nome">
+                            Nome completo
+                        </label>
+
+                        <input type="text" id="nome" name="nome" class="form-control"
+                            placeholder="Digite seu nome completo" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            E-mail
+                        </label>
+
+                        <input type="email" id="email" name="email" class="form-control" placeholder="Digite seu e-mail"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="senha">
+                            Senha
+                        </label>
+
+                        <input type="password" id="senha" name="senha" class="form-control" placeholder="Crie uma senha"
+                            required>
+
+                    </div>
+
+
+                    <button type="submit" class="btn btn-primary">
+                        Criar conta
+                    </button>
+
+                </form>
+
+
+                <div style="text-align: center; margin-top: 22px;">
+
+                    <span style="
+                            color: #78909f;
+                            font-size: 11px;
+                        ">
+                        Já possui uma conta?
+                    </span>
+
+                    <br>
+
+                    <a href="/" style="
+                            color: #ed1c24;
+                            font-size: 11px;
+                            font-weight: bold;
+                        ">
+                        Voltar para o login
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

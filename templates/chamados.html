@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chamados da Escola - CHAMA SESI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+
+        <div class="logo">
+            SESI
+        </div>
+
+        <nav class="nav">
+
+            <a href="/inicio">⌂ Início</a>
+
+            <a href="/meus-chamados">Meus Chamados</a>
+
+            {% if not eh_tecnico or eh_admin %}
+            <a href="/criar-chamado">Criar Chamado</a>
+            {% endif %}
+
+            {% if eh_tecnico %}
+            <a href="/chamados">Chamados da Escola</a>
+            {% endif %}
+
+            {% if eh_admin %}
+            <a href="/usuarios">Usuários</a>
+            {% endif %}
+
+        </nav>
+
+        <div class="user-area">
+
+            <div class="user-icon">
+                {{ session.get("usuario_nome", "US")[:2].upper() }}
+            </div>
+
+            <div class="user-info">
+                <strong>
+                    {{ session.get("usuario_nome", "Usuário") }}
+                </strong>
+
+                <span>
+                    {{ session.get("usuario_cargo", "Usuário") }}
+                </span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTEÚDO -->
+    <main class="container">
+
+        <div class="page-title">
+
+            <h1>
+                Chamados da Escola
+            </h1>
+
+            <p>
+                Visualize e acompanhe os chamados registrados na escola.
+            </p>
+
+        </div>
+
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="content-box">
+
+            <div class="content-header">
+
+                <h2>
+                    Todos os chamados
+                </h2>
+
+            </div>
+
+
+            <!-- FILTROS -->
+            <div class="search-area">
+
+                <input type="text" class="form-control" placeholder="Pesquisar por título...">
+
+                <select class="form-control">
+
+                    <option value="">
+                        Todas as categorias
+                    </option>
+
+                    {% for chamado in chamados %}
+
+                    <option value="{{ chamado['categoria']|lower }}">
+                        {{ chamado['categoria'] }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <select class="form-control">
+
+                    <option value="">
+                        Todos os status
+                    </option>
+
+                    {% for chamado in chamados %}
+
+                    <option value="{{ chamado['status']|lower }}">
+                        {{ chamado['status'] }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- TABELA -->
+            <div style="overflow-x: auto;">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Nº
+                            </th>
+
+                            <th>
+                                Título
+                            </th>
+
+                            <th>
+                                Categoria
+                            </th>
+
+                            <th>
+                                Solicitante
+                            </th>
+
+                            <th>
+                                Data
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Ação
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% if chamados %}
+
+                        {% for chamado in chamados %}
+
+                        <tr>
+
+                            <td>
+                                #{{ "%04d"|format(chamado["id"]) }}
+                            </td>
+
+                            <td>
+                                {{ chamado["titulo"] }}
+                            </td>
+
+                            <td>
+                                {{ chamado["categoria"] }}
+                            </td>
+
+                            <td>
+                                {{ chamado["solicitante"] }}
+                            </td>
+
+                            <td>
+                                {{ chamado["data_abertura"] }}
+                            </td>
+
+                            <td>
+
+                                {% if chamado["status"] == "Aberto" %}
+
+                                <span class="status aberto">
+                                    Aberto
+                                </span>
+
+                                {% elif chamado["status"] == "Em andamento" %}
+
+                                <span class="status andamento">
+                                    Em andamento
+                                </span>
+
+                                {% elif chamado["status"] == "Resolvido" %}
+
+                                <span class="status resolvido">
+                                    Resolvido
+                                </span>
+
+                                {% elif chamado["status"] == "Cancelado" %}
+
+                                <span class="status cancelado">
+                                    Cancelado
+                                </span>
+
+                                {% else %}
+
+                                <span class="status">
+                                    {{ chamado["status"] }}
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a href="/chamado-detalhes?id={{ chamado['id'] }}" class="btn btn-secondary">
+                                    Ver chamado
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="7" style="text-align: center;">
+
+                                Nenhum chamado registrado.
+
+                            </td>
+
+                        </tr>
+
+                        {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
