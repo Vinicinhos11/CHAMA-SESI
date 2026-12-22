@@ -1,14 +1,33 @@
 # 🔴 CHAMA SESI
-
 ### Sistema de Gerenciamento de Chamados Escolares
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/CHAMA-SESI-C62828?style=for-the-badge&logo=googleforms&logoColor=white](https://img.shields.io/badge/CHAMA-SESI-C62828?style=for-the-badge\&logo=googleforms\&logoColor=white)" alt="CHAMA SESI"/>   \<img src="[https://img.shields.io/badge/Python-Backend-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-Backend-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python"/>   \<img src="[https://img.shields.io/badge/Flask-Framework-000000?style=for-the-badge&logo=flask&logoColor=white](https://img.shields.io/badge/Flask-Framework-000000?style=for-the-badge\&logo=flask\&logoColor=white)" alt="Flask"/>   \<img src="[https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge\&logo=sqlite\&logoColor=white)" alt="SQLite"/> \</p>
+<p align="center">
+  <img src="static/img/logo.png" alt="Logo CHAMA SESI" width="220">
+</p>
 
-\<p align="center">   \<strong>Seu chamado, mais rápido e simples!\</strong> \</p>
+<p align="center">
+  <strong>Seu chamado, mais rápido e simples!</strong>
+</p>
 
-\<p align="center">   Uma plataforma desenvolvida para facilitar a comunicação entre alunos, funcionários e equipe técnica, centralizando solicitações e tornando o atendimento escolar mais organizado e eficiente. \</p>
+<p align="center">
+  Uma plataforma desenvolvida para facilitar a comunicação entre alunos, funcionários e equipe técnica, centralizando solicitações e tornando o atendimento escolar mais organizado e eficiente.
+</p>
 
-\<p align="center">   \<a href="#-sobre-o-projeto">     \<img src="[https://img.shields.io/badge/Sobre_o_projeto-C62828?style=for-the-badge](https://img.shields.io/badge/Sobre_o_projeto-C62828?style=for-the-badge)" alt="Sobre o projeto"/>   \</a>   \<a href="#-funcionalidades">     \<img src="[https://img.shields.io/badge/Funcionalidades-333333?style=for-the-badge](https://img.shields.io/badge/Funcionalidades-333333?style=for-the-badge)" alt="Funcionalidades"/>   \</a>   \<a href="#-instalação">     \<img src="[https://img.shields.io/badge/Instalação-C62828?style=for-the-badge](https://img.shields.io/badge/Instalação-C62828?style=for-the-badge)" alt="Instalação"/>   \</a> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask">
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+</p>
+
+<p align="center">
+  <a href="#-sobre-o-projeto">Sobre</a> •
+  <a href="#-funcionalidades">Funcionalidades</a> •
+  <a href="#-tecnologias">Tecnologias</a> •
+  <a href="#-instalação">Instalação</a>
+</p>
 
 ---
 
@@ -30,11 +49,11 @@ Desenvolver uma solução digital que contribua para a organização dos atendim
 
 ## 🚀 Funcionalidades
 
-### 🔐 Autenticação e usuários
+### 🔐 Autenticação e gerenciamento de usuários
 
 - Cadastro de novos usuários.
 - Login e logout.
-- Controle de sessão.
+- Controle de sessões.
 - Diferenciação de permissões conforme o cargo.
 - Área administrativa para gerenciamento de usuários.
 
@@ -60,6 +79,7 @@ Desenvolver uma solução digital que contribua para a organização dos atendim
 - Envio de imagens para complementar as solicitações.
 - Suporte aos formatos JPG, JPEG, PNG e WEBP.
 - Limite de upload de 5 MB por arquivo.
+- Armazenamento dos arquivos vinculados aos chamados.
 
 ### 📊 Dashboard
 
@@ -74,45 +94,45 @@ Desenvolver uma solução digital que contribua para a organização dos atendim
 
 O sistema possui permissões diferenciadas de acordo com o cargo do usuário.
 
-| Perfil        | Permissões                                                                   |
-| ------------- | ---------------------------------------------------------------------------- |
-| Usuário       | Abrir chamados e acompanhar suas solicitações                                |
-| Técnico       | Visualizar chamados da escola, assumir solicitações e registrar atendimentos |
-| Funcionário   | Acessar a área de chamados e realizar atividades de atendimento              |
-| Administrador | Acesso administrativo e gerenciamento de usuários                            |
+| Perfil | Permissões |
+|---|---|
+| Usuário | Abrir chamados e acompanhar suas próprias solicitações |
+| Técnico | Visualizar chamados da escola, assumir solicitações e registrar atendimentos |
+| Funcionário | Acessar a área de chamados e realizar atividades de atendimento |
+| Administrador | Acesso administrativo e gerenciamento de usuários |
 
-## 🧰 Tecnologias utilizadas
+## 🧰 Tecnologias
 
-\<p align="center">   \<img src="[https://skillicons.dev/icons?i=python,flask,sqlite,html,css,js,git,github](https://skillicons.dev/icons?i=python,flask,sqlite,html,css,js,git,github)" alt="Tecnologias utilizadas"/> \</p>
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,flask,sqlite,html,css,js,git,github" alt="Tecnologias utilizadas">
+</p>
 
-| Tecnologia   | Utilização                               |
-| ------------ | ---------------------------------------- |
-| Python       | Desenvolvimento do backend               |
-| Flask        | Framework para aplicação web             |
-| SQLite       | Armazenamento e relacionamento dos dados |
-| HTML5        | Estrutura das páginas                    |
-| CSS3         | Estilização e responsividade             |
-| JavaScript   | Interatividade da aplicação              |
-| Gunicorn     | Servidor WSGI para produção              |
-| Git e GitHub | Versionamento e hospedagem do código     |
+| Tecnologia | Aplicação |
+|---|---|
+| Python | Desenvolvimento do backend |
+| Flask | Framework para aplicação web |
+| SQLite | Banco de dados relacional |
+| HTML5 | Estrutura das páginas |
+| CSS3 | Estilização e responsividade |
+| JavaScript | Funcionalidades interativas |
+| Gunicorn | Servidor WSGI para produção |
+| Git e GitHub | Versionamento e hospedagem do código |
 
 ## 🗄️ Banco de dados
 
-O projeto utiliza **SQLite** para armazenar as informações do sistema.
+O projeto utiliza **SQLite** para armazenar e relacionar as informações do sistema.
 
-As principais tabelas são:
+Principais tabelas:
 
-| Tabela             | Responsabilidade                                    |
-| ------------------ | --------------------------------------------------- |
-| usuarios           | Cadastro e informações dos usuários                 |
-| chamados           | Registro das solicitações                           |
-| categorias         | Classificação dos chamados                          |
-| status_chamados    | Controle dos estados das solicitações               |
-| atendimentos       | Registro dos atendimentos realizados                |
-| anexos             | Armazenamento das referências dos arquivos enviados |
-| historico_chamados | Estrutura para registros do histórico dos chamados  |
-
-O banco de dados permite relacionar usuários, solicitações, categorias, responsáveis e atendimentos.
+| Tabela | Responsabilidade |
+|---|---|
+| usuarios | Cadastro e informações dos usuários |
+| chamados | Registro das solicitações |
+| categorias | Classificação dos chamados |
+| status_chamados | Controle dos estados das solicitações |
+| atendimentos | Registro dos atendimentos realizados |
+| anexos | Referências dos arquivos enviados |
+| historico_chamados | Estrutura para registros do histórico |
 
 ## 📁 Estrutura do projeto
 
@@ -121,6 +141,7 @@ CHAMA-SESI/
 │
 ├── static/
 │   ├── img/
+│   │   └── logo.png
 │   ├── script.js
 │   └── style.css
 │
@@ -136,7 +157,8 @@ CHAMA-SESI/
 │
 ├── app.py
 ├── chama_sesi.db
-└── requirements.txt
+├── requirements.txt
+└── README.md
 ```
 
 ## ⚙️ Instalação
@@ -149,7 +171,7 @@ Siga as etapas abaixo para executar o projeto localmente.
 git clone https://github.com/Vinicinhos11/CHAMA-SESI.git
 ```
 
-### 2. Acesse a pasta
+### 2. Entre na pasta do projeto
 
 ```bash
 cd CHAMA-SESI
@@ -195,7 +217,7 @@ http://127.0.0.1:5000
 
 ## 📦 Dependências
 
-As dependências principais estão listadas no arquivo `requirements.txt`:
+O arquivo `requirements.txt` contém as dependências principais:
 
 ```text
 Flask
@@ -204,7 +226,7 @@ Gunicorn
 
 ## 💡 Aprendizados e desenvolvimento
 
-O desenvolvimento do CHAMA SESI proporcionou experiência prática em diferentes áreas do desenvolvimento de software, incluindo:
+O desenvolvimento do CHAMA SESI proporcionou experiência prática em diferentes áreas do desenvolvimento de software:
 
 - Desenvolvimento de aplicações web com Python e Flask.
 - Criação e integração de banco de dados SQLite.
@@ -213,11 +235,11 @@ O desenvolvimento do CHAMA SESI proporcionou experiência prática em diferentes
 - Controle de acesso por diferentes perfis.
 - Relacionamento entre tabelas e consultas SQL.
 - Manipulação e validação de arquivos enviados.
-- Organização de projetos com arquitetura baseada em templates.
+- Organização de projetos com templates.
 - Desenvolvimento de interfaces com HTML, CSS e JavaScript.
 - Versionamento de código utilizando Git e GitHub.
 
-## 🔮 Possíveis melhorias futuras
+## 🔮 Melhorias futuras
 
 - Implementação de notificações automáticas.
 - Ampliação do histórico de alterações dos chamados.
@@ -227,19 +249,19 @@ O desenvolvimento do CHAMA SESI proporcionou experiência prática em diferentes
 
 ---
 
-\<p align="center">
-&#x20; \<strong>Desenvolvido por Vinicius Ferreira\</strong>
-\</p>
+<p align="center">
+  <strong>Desenvolvido por Vinicius Ferreira</strong>
+</p>
 
-\<p align="center">
-&#x20; Projeto acadêmico — Técnico em Desenvolvimento de Sistemas | SENAI
-\</p>
+<p align="center">
+  Projeto acadêmico — Técnico em Desenvolvimento de Sistemas | SENAI
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Desenvolvido_com-Python-C62828?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Desenvolvido_com-Python-C62828?style=for-the-badge\&logo=python\&logoColor=white)" alt="Desenvolvido com Python"/>
-&#x20; \<img src="[https://img.shields.io/badge/CHAMA_SESI-2026-333333?style=for-the-badge](https://img.shields.io/badge/CHAMA_SESI-2026-333333?style=for-the-badge)" alt="CHAMA SESI 2026"/>
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/CHAMA_SESI-2026-C62828?style=for-the-badge" alt="CHAMA SESI 2026">
+  <img src="https://img.shields.io/badge/Desenvolvido_com-Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Desenvolvido com Python">
+</p>
 
-\<p align="center">
-&#x20; ❤️ Tecnologia a serviço da comunidade escolar.
-\</p>
+<p align="center">
+  ❤️ Tecnologia a serviço da comunidade escolar.
+</p>
